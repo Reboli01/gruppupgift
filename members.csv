@@ -1,0 +1,14 @@
+customer_id,name,city,membership_months,days_since_last_visit,monthly_fee
+M001,Sara Lind,Malmo,2,40,349
+M002,Omar Aziz,Lund,38,30,499
+M003,Karina Holm,Malmo,3,5,349
+M004,Erik Nilsson,Stockholm,4,5,399
+M005,Isabell Berg,Uppsala,12,14,349
+M006,David Berg,Goteborg,12,15,399
+M007,Lisa Karlsson,Malmo,38,29,499
+M008,Rebecca Olin,Lund,1,2,349
+M009,Debbie Sundberg,Stockholm,18,1,499
+M010,Malin Ejdeklint,Uppsala,6,45,349
+M011,Elin Olsson,Goteborg,8,8,399
+M012,Petra Holm,Malmo,24,14,499
+M013,,Uppsala,5,4,349
