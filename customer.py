@@ -1,4 +1,6 @@
 import csv
+class InvalidMemberDataError(Exception):
+    pass
 class Member:
     def __init__(self, customer_id, name, city, membership_months, days_since_last_visit, monthly_fee): 
         self.customer_id = customer_id
@@ -14,7 +16,7 @@ class Member:
     @name.setter
     def name(self, value):
         if value.strip() == "":
-            raise ValueError("Namnet får inte vara tomt")
+            raise InvalidMemberDataError("Namnet får inte vara tomt")
         self._name = value  
     @property
     def customer_id(self):
@@ -23,7 +25,7 @@ class Member:
     @customer_id.setter
     def customer_id(self, value):
         if value.strip() == "":
-            raise ValueError("Medlemsnumret får inte vara tomt")
+            raise InvalidMemberDataError("Medlemsnumret får inte vara tomt")
         self._customer_id = value 
 
     @property
@@ -33,7 +35,7 @@ class Member:
     @membership_months.setter
     def membership_months(self, value):
         if value < 0:
-            raise ValueError("Medlemsmånader får inte vara negativa")
+            raise InvalidMemberDataError("Medlemsmånader får inte vara negativa")
         self._membership_months = value  
 
     @property
@@ -43,7 +45,7 @@ class Member:
     @days_since_last_visit.setter
     def days_since_last_visit(self, value):
         if value < 0:
-            raise ValueError("Dagar sedan senaste besöket får inte vara negativa")
+            raise InvalidMemberDataError("Dagar sedan senaste besöket får inte vara negativa")
         self._days_since_last_visit = value
 
     @property
@@ -53,7 +55,7 @@ class Member:
     @monthly_fee.setter
     def monthly_fee(self, value):
         if value <= 0:
-            raise ValueError("Månadsavgiften måste vara större än 0")
+            raise InvalidMemberDataError("Månadsavgiften måste vara större än 0")
         self._monthly_fee = value
 
     def __str__(self):
