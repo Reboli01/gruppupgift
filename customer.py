@@ -84,14 +84,19 @@ def load_members(filename):
             members.append(member)
  
     return members
-all_members = load_members("members.csv")
  
-print("Antal medlemmar:", len(all_members))
  
-for member in all_members:
-    print(member.name)
+if __name__ == "__main__":
 
-
-test_member = Member("M001", "Sara Lind", "Malmo", 2, 40, 349)
+    all_members = load_members("members.csv")
  
-print(test_member)
+    print("Antal medlemmar:", len(all_members))
+ 
+    for member in all_members:
+
+        print(member.name)
+ 
+    test_member = Member("M001", "Sara Lind", "Malmo", 2, 40, 349)
+
+    print(test_member)
+ 
