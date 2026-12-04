@@ -48,16 +48,3 @@ class OtherMember(Segment):
  
     def matches(self, customer):
         return True
-
-
-def find_segment(customer):
-    segments = [
-        SleepingMember(),
-        NewMember(),
-        LoyalMember(),
-        OtherMember()
-    ]
- 
-    for segment in segments:
-        if segment.matches(customer):
-            return segment

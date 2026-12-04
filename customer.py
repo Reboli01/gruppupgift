@@ -63,25 +63,58 @@ class Member:
 def load_members(filename):
     members = []
  
-    with open(filename, "r", encoding="utf-8", newline="") as file:
-        reader = csv.DictReader(file)
+    required_columns = [
+        "customer_id",
+        "name",
+        "city",
+        "membership_months",
+        "days_since_last_visit",
+        "monthly_fee"
+    ]
  
-        for row in reader:
-            name = row["name"].strip()
+    try:
+        with open(filename, "r", encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file)
  
-            if name == "":
-                continue
+            # Kontrollera att rubrikraden finns
+            if reader.fieldnames is None:
+                raise ValueError("CSV-filen saknar rubrikrad")
  
-            member = Member(
-                row["customer_id"].strip(),
-                name,
-                row["city"].strip(),
-                int(row["membership_months"]),
-                int(row["days_since_last_visit"]),
-                float(row["monthly_fee"])
-            )
+            # Kontrollera att alla kolumner finns
+            missing_columns = [
+                column for column in required_columns
+                if column not in reader.fieldnames
+            ]
  
-            members.append(member)
+            if missing_columns:
+                raise ValueError(
+                    f"CSV-filen saknar kolumner: {missing_columns}"
+                )
+ 
+            # Läs in medlemmarna en rad i taget
+            for row_number, row in enumerate(reader, start=2):
+                try:
+                    member = Member(
+                        (row["customer_id"] or "").strip(),
+                        (row["name"] or "").strip(),
+                        (row["city"] or "").strip(),
+                        int(row["membership_months"]),
+                        int(row["days_since_last_visit"]),
+                        float(row["monthly_fee"])
+                    )
+ 
+                    members.append(member)
+ 
+                except (InvalidMemberDataError, ValueError, TypeError) as error:
+                    print(f"Rad {row_number} hoppas över: {error}")
+ 
+    except FileNotFoundError:
+        print(f"Fel: Filen '{filename}' kunde inte hittas.")
+        return []
+ 
+    except ValueError as error:
+        print(f"Fel i CSV-filens rubrikrad: {error}")
+        return []
  
     return members
  
